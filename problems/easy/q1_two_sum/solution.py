@@ -21,4 +21,12 @@ from typing import List, Dict, Set, Optional, Tuple
 
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
+        seen = {}
+        for i in range(len(nums)):
+            current = nums[i]
+            diff = target - current
+            if diff in seen:
+                return [i, seen[diff]]
+
+            seen[current] = i
         pass
